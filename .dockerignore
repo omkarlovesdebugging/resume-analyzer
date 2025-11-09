@@ -1,0 +1,26 @@
+Ignore Python virtual environments
+
+**/.venv
+**/venv
+**/*.pyc
+**/pycache
+
+Ignore Git files
+
+**/.git
+**/.gitignore
+
+Ignore build artifacts and caches
+
+**/.next
+**/node_modules
+
+Ignore OS-specific files
+
+**/.DS_Store
+**/Thumbs.db
+
+Ignore IDE files
+
+**/.vscode
+**/.idea

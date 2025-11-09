@@ -1,0 +1,27 @@
+# No 'version' attribute, as it's obsolete.
+
+services:
+  # --- Frontend Service (Next.js) ---
+  frontend:
+    # This tells Docker to build the image from the './frontend' directory
+    build:
+      context: ./frontend
+    ports:
+      - "3000:3000"
+    # This ensures the frontend waits for the backend to be ready
+    depends_on:
+      - backend
+
+  # --- Backend Service (FastAPI) ---
+  backend:
+    build:
+      context: ./backend
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./backend/app:/app/app
+    env_file:
+      - .env
+    environment:
+      - USE_LLM=1
+      - OPENAI_CHAT_MODEL=gpt-3.5-turbo
